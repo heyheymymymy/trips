@@ -89,7 +89,7 @@ button:focus,a:focus,.tab:focus-visible{outline:none}   /* 滑鼠點過的按鈕
 .day-home{display:block;width:calc(100% - 72px);margin:14px 16px 0 56px;padding:6px 10px 5px;border:0;border-radius:8px;font:inherit;text-align:left;cursor:pointer}   /* 每天最上面：從住處出發（跟「回住處休息」卡片一樣的樣子，跟卡片同一欄） */
 .day-home[hidden]{display:none}
 .day-home .t{font-size:15px;font-weight:600;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.day-home .bcs{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;margin-top:2px}
+.day-home .bcs{display:flex;gap:7px;align-items:center;min-width:0;margin-top:2px}   /* 一排放完：「今晚入住 很長的住處名稱」放不下縮成「…」（11/30 照 App，原本換行還撐出卡片） */
 .day-home.off{background:none;border:1.5px dashed var(--line);color:var(--muted);font-size:13px;font-weight:600;text-align:center}   /* 拿掉了：編輯模式才出現，點了加回來 */
 .day-home:not([hidden]) + .tl{margin-top:10px}
 .st-times{display:flex;gap:10px;margin-top:10px}
@@ -2760,7 +2760,7 @@ function renderDayHome(page) {
   if (off) { dayHomeEl.innerHTML = `<i class="ti ti-plus"></i> 從 ${esc(shortName(h.name))} 出發`; return; }   // 編輯模式：拿掉的起點留一個虛線框，點了加回來
   const out = !(h.nights || []).includes(dayInfo(page).date), night = tonightStay(page), next = night && night !== h ? night : null;   // 今晚不住這間＝今天退房
   const tags = (out ? `<span class="bc"><i class="ti ti-clock"></i>${h.cout ? `${h.cout} 前退房` : '今天退房'}</span>` : '')   // 住處名稱標題已經有了，不另外放標籤；只有退房、換住處那天才有標籤
-    + (next ? `<span class="bc"><i class="ti ti-home"></i>今晚入住 ${esc(shortName(next.name))}${next.cin ? `（${next.cin} 後）` : ''}</span>` : '');
+    + (next ? `<span class="bc grow"><i class="ti ti-home"></i><span>今晚入住 ${esc(shortName(next.name))}${next.cin ? `（${next.cin} 後）` : ''}</span></span>` : '');   // 入住放不下縮「…」，退房不縮
   dayHomeEl.innerHTML = `<div class="t">${homeIc}${esc(set || `從 ${shortName(h.name)} 出發`)}</div>${tags ? `<div class="bcs">${tags}</div>` : ''}`;
 }
 // 點起點：改標題、拿掉（不是從住處出發的日子）、看住處資訊；拿掉的（編輯模式的虛線框）點了直接加回來
